@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<meta property="og:image" content="https://muzirispace.me/assets/insight.webp">
+<meta property="og:type" content="website">
+<title>Six-week study plan — MuziriSpace</title>
+<meta name="description" content="The proposed analysis of insight and correctness, broken into six weeks of tasks, deliverables and decisions.">
+<link rel="canonical" href="https://muzirispace.me/plan.html">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/mark.svg" width="42" height="42" alt="">MuziriSpace</a>
+    <nav aria-label="Primary"><a href="./#study">Research</a><a href="plan.html" aria-current="page">Six-week plan</a><a href="./#reading">Reading</a><a href="./#about">About</a></nav>
+    <a class="outline" href="mailto:aashiq@muzirispace.me">Get in touch <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main" class="wrap plan">
+  <section class="overview">
+    <p class="label">Study 01 / Proposed protocol</p>
+    <h1>Six-week <em>study plan</em></h1>
+    <p class="intro">Does the intensity of an “aha” improve predictions of accuracy beyond puzzle condition and response time?</p>
+    <p>Budget of 36 hours over six weeks. Each week has three two-hour sessions. Timing depends on access to the source files. All tasks below are planned.</p>
+    <div class="actions">
+      <a class="button" href="assets/six-week-plan.pdf" download>Download plan <span aria-hidden="true">↓</span></a>
+      <a class="textlink" href="assets/research-brief.pdf">Research brief ↗</a>
+    </div>
+  </section>
+  <div class="schedule">
+    <aside class="toc" aria-label="Jump to week"><a href="#week-1"><b>01</b> Check the source data</a>
+      <a href="#week-2"><b>02</b> Reproduce the published rates</a>
+      <a href="#week-3"><b>03</b> Freeze the prediction test</a>
+      <a href="#week-4"><b>04</b> Compare prediction errors</a>
+      <a href="#week-5"><b>05</b> Challenge the interpretation</a>
+      <a href="#week-6"><b>06</b> Publish and assess the next step</a></aside>
+    <div>
+      <section class="week" id="week-1">
+        <p class="label">MuziriSpace / Week 01 of 06</p>
+        <h2>Check the source data</h2>
+        <p class="question">Can I answer the research question with the files I am allowed to use?</p>
+        <p class="fine">Proposed work · Three sessions of two hours each</p>
+        <h3>1. Read the original experiment</h3>
+        <p>Read Experiment 1 in <a href="https://doi.org/10.3758/s13423-021-02049-x">Grimmer et al. (2022)</a>, including the methods, figures and exclusions. Write down the two questions separately. How common are wrong answers with an insight? Does intensity predict correctness among answers with an insight? Record which claims I already know from the paper.</p>
+        <h3>2. Audit access and permissions</h3>
+        <p>Follow the paper’s <a href="https://osf.io/nu3mr/">Open Science Framework archive</a> link. Locate the <a href="https://osf.io/fekx4/">data</a> and <a href="https://osf.io/wngqx/">analysis</a> components. Check the study version, permissions for secondary analysis and redistribution, and any review requirements. Record the file names, access date, license, checksums and permitted outputs. Keep raw files outside the public site and repository. If terms are unclear, ask the authors.</p>
+        <h3>3. Map one row to one trial</h3>
+        <p>Create a private analysis repository and a Python environment with pinned versions of pandas, scikit-learn and a test runner. Map the participant ID, trial or item ID, condition, response time and units, correctness, reported insight and intensity to source columns. Identify how skips, timeouts and missing ratings are encoded.</p>
+        <div class="outcome">
+          <p><strong>Deliverable.</strong> An access log, a data dictionary and an inventory of missing fields. Keep a separate dated list of assumptions.</p>
+          <p><strong>Decision.</strong> Proceed with real observations only if reuse is permitted and the required trial fields exist. Otherwise build a synthetic test fixture and document the exact blocker. A simulated example cannot count as a reproduction.</p>
+        </div>
+        <p class="printonly">Insight and accuracy &nbsp; / &nbsp; Aashiq Shajahan &nbsp; / &nbsp; muzirispace.me/plan.html</p>
+      </section>
+
+      <section class="week" id="week-2">
+        <p class="label">MuziriSpace / Week 02 of 06</p>
+        <h2>Reproduce the published rates</h2>
+        <p class="question">Can I independently recover the published comparison using the same scoring rules?</p>
+        <p class="fine">Proposed work · Three sessions of two hours each</p>
+        <h3>1. Validate the import</h3>
+        <p>Keep a read-only source copy. Check each participant and trial key for duplicates, inspect condition counts, and tabulate missing values. Confirm the response-time units and intensity scale against the authors’ code. Write tests for a correct insight, an incorrect insight, a response without insight and a timeout.</p>
+        <h3>2. Calculate the benchmark</h3>
+        <p>Apply the authors’ exclusions. For each person and condition, count incorrect answers accompanied by insight and divide by all eligible trials of that condition. Average those participant rates. In Experiment 1 the published means are 37% for primed lures and 8% for random anagrams. Reproduce both and show the two other conditions for context.</p>
+        <h3>3. Trace differences</h3>
+        <p>Compare participant counts, condition assignment, missing responses and the order of averaging with the original scripts. Use a tiny hand-scored example to verify the denominator. Record every mismatch. Preserve earlier calculations so that any correction is traceable.</p>
+        <div class="outcome">
+          <p><strong>Deliverable.</strong> A table of published and recomputed rates, denominators and differences. Include a short note explaining any discrepancy and a single command to rebuild the table.</p>
+          <p><strong>Decision.</strong> Continue when results agree at published precision or any difference has a defensible explanation. If they disagree for unknown reasons, investigate before running the prediction analysis. Keep the table empty when real data are unavailable.</p>
+        </div>
+        <p class="printonly">Insight and accuracy &nbsp; / &nbsp; Aashiq Shajahan &nbsp; / &nbsp; muzirispace.me/plan.html</p>
+      </section>
+
+      <section class="week" id="week-3">
+        <p class="label">MuziriSpace / Week 03 of 06</p>
+        <h2>Freeze the prediction test</h2>
+        <p class="question">Can insight intensity add information for a person whose trials were never used in training?</p>
+        <p class="fine">Proposed work · Three sessions of two hours each</p>
+        <h3>1. Specify the comparison</h3>
+        <p>Write a dated protocol before inspecting new model results. Restrict both models to the same scored trials with a reported insight, known condition, valid positive response time and an intensity rating. Count exclusions by condition. Define correctness as the target. Ratings collected after an answer support a retrospective test only.</p>
+        <h3>2. Build two comparable models</h3>
+        <p>Use logistic regression with fixed regularization (L2, C = 1). The baseline uses condition indicators and log response time. The extended model adds the intensity rating. Fit preprocessing only on training data. Exclude participant ID, answer text, item solutions and feedback from predictors. Use identical splits for both models.</p>
+        <h3>3. Test participant separation</h3>
+        <p>Assign participants to five reproducible folds, saving the software versions and split assignments privately. Ensure no person occurs in both training and testing in a fold. Check every training fold has both outcomes. Test on synthetic records with a constant rating, missing fields and deliberately duplicated IDs.</p>
+        <div class="outcome">
+          <p><strong>Deliverable.</strong> A versioned protocol, model specification, split audit and passing tests. Document the benchmark results already seen and label this as secondary analysis.</p>
+          <p><strong>Decision.</strong> Freeze the protocol only after leakage checks pass. If the data cannot support five folds, report the limitation and version a revised design before fitting. Never silently split an individual’s trials across training and testing.</p>
+        </div>
+        <p class="printonly">Insight and accuracy &nbsp; / &nbsp; Aashiq Shajahan &nbsp; / &nbsp; muzirispace.me/plan.html</p>
+      </section>
+
+      <section class="week" id="week-4">
+        <p class="label">MuziriSpace / Week 04 of 06</p>
+        <h2>Compare prediction errors</h2>
+        <p class="question">Does including intensity reduce error, and how uncertain is the difference?</p>
+        <p class="fine">Proposed work · Three sessions of two hours each</p>
+        <h3>1. Generate held-out predictions</h3>
+        <p>Train on four participant groups, predict each probability in the fifth, and rotate through all five. Require exactly one held-out prediction per eligible trial per model. Retain these files privately. Confirm probabilities are between zero and one. Compare against a training-set prevalence baseline as a sanity check.</p>
+        <h3>2. Score each participant equally</h3>
+        <p>For each person, average the squared difference between predicted probability and actual correctness, coded 0 or 1. This is the Brier score. Subtract the extended score from the baseline score. Average the paired gains across people. A positive number favors adding intensity. Report the eligible participant and trial counts.</p>
+        <h3>3. Estimate uncertainty</h3>
+        <p>Resample participant-level paired gains with replacement 5,000 times using a recorded seed. Report the 2.5th and 97.5th percentiles as a descriptive interval conditional on the fitted models. It does not capture every source of training uncertainty. Plot individual differences without identifiers and inspect whether a few people dominate.</p>
+        <div class="outcome">
+          <p><strong>Deliverable.</strong> A table with both scores, mean paired gain and interval, plus a distribution plot and an exclusion count. Include the date, code version and environment for that run.</p>
+          <p><strong>Decision.</strong> If the interval spans zero, call the comparison inconclusive. A negative interval favors the baseline. Even a positive interval is limited to this task. Keep the original outcome regardless of later exploratory checks.</p>
+        </div>
+        <p class="printonly">Insight and accuracy &nbsp; / &nbsp; Aashiq Shajahan &nbsp; / &nbsp; muzirispace.me/plan.html</p>
+      </section>
+
+      <section class="week" id="week-5">
+        <p class="label">MuziriSpace / Week 05 of 06</p>
+        <h2>Challenge the interpretation</h2>
+        <p class="question">Could repeated puzzles, missing data or task design explain an apparent gain?</p>
+        <p class="fine">Proposed work · Three sessions of two hours each</p>
+        <h3>1. Check robustness</h3>
+        <p>Compare missing-rating and timeout rates across conditions. Report the gain by condition where counts allow. Refit after removing one puzzle at a time to see whether a particular item dominates. Label these checks exploratory. Generalization to new people still leaves generalization to entirely new puzzles unanswered.</p>
+        <h3>2. Check the strongest insights</h3>
+        <p>Using the documented rating scale, define a high-intensity band before counting errors. Among scored insight trials within this band, report wrong answers divided by all such answers. Show counts. Keep this denominator distinct from week 2. Document small groups and avoid unstable subgroup conclusions.</p>
+        <h3>3. Invite independent scrutiny</h3>
+        <p>Prepare a clean environment, synthetic data, one run command and expected test output. Rerun from scratch. Invite another developer or methods researcher to check the code and denominators. Share only allowed files. Track whether a second person actually reran it and list unresolved questions.</p>
+        <div class="outcome">
+          <p><strong>Deliverable.</strong> A sensitivity appendix, a short limitations section and a reproducibility checklist. Separate the original planned comparison from each follow-up analysis.</p>
+          <p><strong>Decision.</strong> Report reversals and fragile findings explicitly. If nobody else has reviewed the work, state that independent verification remains pending. A clean local run and an external review are separate milestones.</p>
+        </div>
+        <p class="printonly">Insight and accuracy &nbsp; / &nbsp; Aashiq Shajahan &nbsp; / &nbsp; muzirispace.me/plan.html</p>
+      </section>
+
+      <section class="week" id="week-6">
+        <p class="label">MuziriSpace / Week 06 of 06</p>
+        <h2>Publish and assess the next step</h2>
+        <p class="question">What can the work support, and would measuring brain signals add anything useful?</p>
+        <p class="fine">Proposed work · Three sessions of two hours each</p>
+        <h3>1. Write the report</h3>
+        <p>Start with one sentence answering the original question. Include dataset provenance, exclusions, sample size, both scores, uncertainty, failure cases and deviations. If access failed, publish only a feasibility report and clearly marked synthetic tests. Obtain necessary permissions before publishing any outputs.</p>
+        <h3>2. Assess EEG feasibility</h3>
+        <p>Read <a href="https://doi.org/10.1371/journal.pbio.0020097">Jung-Beeman et al. (2004)</a>. Look for recordings with errors as well as correct answers, ratings and response timestamps. List whether each source includes movement or eye-artifact controls and permits reuse. Compare proposed signals only with behavioral features already available at the same time.</p>
+        <h3>3. Make the release reproducible</h3>
+        <p>Tag the code release, link the protocol and permitted aggregate outputs, and verify all public links in a signed-out browser. Exclude raw records, private keys and restricted files. Draft one methods question for a specialist about timing or confounding. Record remaining uncertainties and any corrections.</p>
+        <div class="outcome">
+          <p><strong>Deliverable.</strong> A research or feasibility report, a versioned repository, a short public summary and a decision memo on whether a separate EEG study is justified.</p>
+          <p><strong>Decision.</strong> Proceed only if a suitable dataset and a distinct testable question exist. Otherwise stop at the behavioral study. Any future participant work needs qualified oversight and appropriate ethics review. This plan involves no devices, drugs or neural stimulation.</p>
+        </div>
+        <p class="printonly">Insight and accuracy &nbsp; / &nbsp; Aashiq Shajahan &nbsp; / &nbsp; muzirispace.me/plan.html</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap"><a class="brand" href="./"><img src="assets/mark.svg" width="30" height="30" alt="">MuziriSpace</a><a href="mailto:aashiq@muzirispace.me">aashiq@muzirispace.me</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
